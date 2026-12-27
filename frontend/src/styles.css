@@ -1,0 +1,16 @@
+:root{--ink:#17214a;--paper:#f3f5fb;--card:#fff;--line:#d8ddec;--blue:#2f48e0;--marigold:#ffb627}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.05;margin:32px 0 16px;max-width:14ch}
+h2{margin:32px 0 8px;font-size:1.25rem}
+input,select,button{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:inherit;max-width:100%}
+button{background:var(--blue);border-color:var(--blue);color:#fff;cursor:pointer}
+button.quiet{background:none;color:var(--blue)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--marigold)}
+form{display:grid;gap:10px;max-width:340px}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}
+.row>div:first-child{flex:1 1 220px}
+.ticket{display:grid;grid-template-columns:auto 1fr;gap:20px;background:var(--marigold);border-radius:16px;padding:20px;margin:12px 0}
+.ticket b{font-size:4rem;font-weight:800;line-height:1;border-right:3px dashed var(--ink);padding-right:20px}
+.error{background:#fde8e8;color:#8a1c1c;padding:10px;border-radius:8px}

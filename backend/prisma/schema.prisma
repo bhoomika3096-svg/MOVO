@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum Role {
+  CUSTOMER
+  OWNER
+}
+enum Status {
+  WAITING
+  CALLED
+  SERVING
+  COMPLETED
+  SKIPPED
+  CANCELLED
+}
+model User {
+  id           Int          @id @default(autoincrement())
+  name         String
+  email        String       @unique
+  passwordHash String
+  role         Role         @default(CUSTOMER)
+  businesses   Business[]
+  entries      QueueEntry[]
+  createdAt    DateTime     @default(now())
+}
+model Business {
+  id        Int          @id @default(autoincrement())
+  name      String
+  category  String
+  city      String
+  isOpen    Boolean      @default(true)
+  counters  Int          @default(1)
+  lastToken Int          @default(0)
+  ownerId   Int
+  owner     User         @relation(fields: [ownerId], references: [id])
+  services  Service[]
+  entries   QueueEntry[]
+  @@index([ownerId])
+}
+model Service {
+  id         Int          @id @default(autoincrement())
+  name       String
+  minutes    Int
+  businessId Int
+  business   Business     @relation(fields: [businessId], references: [id])
+  entries    QueueEntry[]
+}
+model QueueEntry {
+  id         Int       @id @default(autoincrement())
+  token      Int
+  status     Status    @default(WAITING)
+  activeKey  String?   @unique
+  businessId Int
+  serviceId  Int
+  userId     Int
+  business   Business  @relation(fields: [businessId], references: [id])
+  service    Service   @relation(fields: [serviceId], references: [id])
+  user       User      @relation(fields: [userId], references: [id])
+  createdAt  DateTime  @default(now())
+  startedAt  DateTime?
+  @@unique([businessId, token])
+  @@index([businessId, status])
+}
